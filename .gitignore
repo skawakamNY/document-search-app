@@ -35,6 +35,7 @@ app/.env
 transcripts_cache_*.json
 download_staging/
 app/database/
+app/mcp/database/
 app/logs/
 vector_db_registry.json
 consensus_reports.db
