@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment files (secrets – never bake into image)
+.env
+app/.env
+
+# Node / frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Database and data files (mounted as volumes)
+app/database/
+app/logs/
+app/vector_db_registry.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb

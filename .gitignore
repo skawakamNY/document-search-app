@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# Node.js / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment Variables
+.env
+app/.env
+
+# Application Specific Cache / DB / Data
+transcripts_cache_*.json
+download_staging/
+app/database/
+app/logs/
+vector_db_registry.json
+consensus_reports.db
+
+# IDE / OS generated files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

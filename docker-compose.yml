@@ -1,0 +1,37 @@
+version: "3.9"
+
+networks:
+  doc-search-network:
+    name: doc-search-network
+    driver: bridge
+
+services:
+  document-search:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: document-search-app:latest
+    container_name: document-search-app
+    restart: unless-stopped
+    ports:
+      - "8010:8010"
+    networks:
+      - doc-search-network
+    volumes:
+      # Persist the ChromaDB, SQLite, and hybrid index data
+      - ./app/database:/app/app/database
+      # Persist the ingestion registry
+      - ./app/vector_db_registry.json:/app/app/vector_db_registry.json
+      # Persist logs
+      - ./app/logs:/app/app/logs
+    env_file:
+      - .env
+    environment:
+      # Override the Windows SSL path; the server's self-healing code will also clear it.
+      SSL_CERT_FILE: ""
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
